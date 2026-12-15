@@ -155,13 +155,15 @@ docker run -p 3000:3000 \
 5. Copy rules from `storage.rules`
 6. Paste and publish
 
-### 4. Create Admin Users
+### 4. Set Up the Store Owner and Admin Users
 
-1. Have admin user register via /signup
-2. Get their Firebase UID from Authentication console
-3. Firestore → admins collection → Create document
-4. Document ID: `{user_uid}`
-5. Add field: `role: "admin"` or any data
+1. In Firebase Authentication, create or locate the owner account and copy its UID.
+2. In Firestore, create `admins/{owner_uid}` with `role: "owner"` and the account email.
+3. Publish the Firestore rules from `firestore.rules` (also mirrored in `firebase.rules`) and Storage rules from `storage.rules` in the Firebase Console.
+4. Sign in at `/admin/login`. The owner can open **Store settings** to update the public brand/contact details and grant admin access.
+5. To grant another admin, first make sure that person has a Firebase Authentication account. Enter their UID and email in Store settings; access is stored in `admins/{uid}` with `role: "admin"`.
+
+Admin roles are based on the protected Firestore `admins` collection, not a client-side email allowlist. Only a document with `role: "owner"` can grant or revoke admin access.
 
 ### 5. Send Welcome Email (Optional)
 

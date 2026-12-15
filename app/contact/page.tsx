@@ -9,8 +9,10 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
 import { db } from '@/lib/firebase'
 import toast from 'react-hot-toast'
 import { LoadingSpinner } from '@/components/loading-spinner'
+import { useSiteSettings } from '@/hooks/use-site-settings'
 
 export default function ContactPage() {
+  const { settings } = useSiteSettings()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -75,7 +77,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Owner</h3>
-                    <p className="text-muted-foreground">Md. Al-Amin</p>
+                    <p className="text-muted-foreground">{settings.ownerName}</p>
                   </div>
                 </div>
 
@@ -88,8 +90,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Mobile</h3>
-                    <a href="tel:01772-170145" className="text-primary hover:underline">
-                      01772-170145
+                    <a href={`tel:${settings.phone}`} className="text-primary hover:underline">
+                      {settings.phone}
                     </a>
                   </div>
                 </div>
@@ -103,8 +105,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Email</h3>
-                    <a href="mailto:islamalamin1989@gmail.com" className="text-primary hover:underline">
-                      islamalamin1989@gmail.com
+                    <a href={`mailto:${settings.email}`} className="text-primary hover:underline">
+                      {settings.email}
                     </a>
                   </div>
                 </div>
@@ -118,11 +120,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Address</h3>
-                    <p className="text-muted-foreground">
-                      Ovijan-207, Auchpara College Road<br />
-                      Tongi, Gazipur-1230<br />
-                      Bangladesh
-                    </p>
+                    <p className="text-muted-foreground">{settings.address}</p>
                   </div>
                 </div>
               </div>

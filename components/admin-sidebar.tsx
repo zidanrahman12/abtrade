@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { LayoutGrid, Package, Grid, ShoppingBag, Users, LogOut } from 'lucide-react'
+import { LayoutGrid, Package, Grid, ShoppingBag, Users, LogOut, Settings } from 'lucide-react'
 import { signOut } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
 import { useRouter } from 'next/navigation'
@@ -19,6 +19,7 @@ export function AdminSidebar() {
     { href: '/admin/categories', icon: Grid, label: 'Categories' },
     { href: '/admin/orders', icon: ShoppingBag, label: 'Orders' },
     { href: '/admin/customers', icon: Users, label: 'Customers' },
+    { href: '/admin/settings', icon: Settings, label: 'Store settings' },
   ]
 
   const handleLogout = async () => {

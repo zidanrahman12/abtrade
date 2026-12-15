@@ -9,11 +9,13 @@ import { db } from '@/lib/firebase'
 import type { Product, Category } from '@/lib/types'
 import { ProductCard } from '@/components/product-card'
 import { LoadingSpinner } from '@/components/loading-spinner'
+import { useSiteSettings } from '@/hooks/use-site-settings'
 
 export function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [loading, setLoading] = useState(true)
+  const { settings } = useSiteSettings()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -60,19 +62,14 @@ export function HomePage() {
               {/* Badge */}
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#7FCC29]/10 text-[#5a9e1c] mb-5 border border-[#7FCC29]/30">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#7FCC29] animate-pulse" />
-                Bangladesh&apos;s Trusted Garments Supplier
+                {settings.tagline}
               </span>
 
-              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
-                Quality{' '}
-                <span className="text-[#7FCC29]">Garments</span>
-                {' '}&amp;{' '}
-                <span className="text-[#3B7BC4]">Washing</span>{' '}
-                Accessories
+              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-5 text-balance">
+                {settings.heroTitle}
               </h1>
               <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-                All Kinds of Garments &amp; Washing Accessories Seller &amp; Suppliers.
-                Premium quality products for your business needs — delivered across Bangladesh.
+                {settings.heroDescription}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/products">
@@ -113,8 +110,8 @@ export function HomePage() {
                       <Package className="h-10 w-10 text-[#7FCC29]" />
                     </div>
                   </div>
-                  <p className="text-2xl font-bold text-gray-800 mb-1">AB TRADE</p>
-                  <p className="text-sm text-gray-500">Garments &amp; Washing Accessories</p>
+                  <p className="text-2xl font-bold text-gray-800 mb-1">{settings.storeName}</p>
+                  <p className="text-sm text-gray-500">{settings.tagline}</p>
                   <div className="mt-6 flex justify-center gap-2 flex-wrap">
                     {['Threads', 'Zippers', 'Buttons', 'Labels', 'Detergents'].map((t) => (
                       <span key={t} className="px-3 py-1 bg-white rounded-full text-xs font-medium text-gray-600 border border-gray-200 shadow-sm">
