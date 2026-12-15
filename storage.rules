@@ -1,36 +1,36 @@
-// Firebase Storage Rules for AB TRADE
-// Copy these rules to Firebase Console → Storage → Rules
-
+// Firebase Storage Security Rules for AB TRADE
+// Publish these rules in Firebase Console → Storage → Rules.
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    
-    // Helper to check if user is admin
-    function isAdmin() {
-      return request.auth != null && 
-             exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    function isOwner() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.role == 'owner';
     }
 
-    // Product images - Public read, admin write
+    function isAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.role in ['owner', 'admin'];
+    }
+
     match /products/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, update: if isAdmin() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
     }
 
-    // Category images - Public read, admin write
     match /categories/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, update: if isAdmin() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
     }
 
-    // User uploads - Admin only
-    match /users/{allPaths=**} {
-      allow read, write: if isAdmin();
-    }
-
-    // Deny all other access
-    match /{allPaths=**} {
-      allow read, write: if false;
+    match /branding/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isAdmin() && request.resource.size < 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
     }
   }
 }

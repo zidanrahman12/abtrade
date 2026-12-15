@@ -84,7 +84,7 @@ export function ProductDetailsContent({ product }: ProductDetailsContentProps) {
           {/* Details */}
           <div>
             <div className="mb-4">
-              <p className="text-sm font-semibold text-primary mb-2">{product.category}</p>
+              <p className="text-sm font-semibold text-primary mb-2">{product.categoryId}</p>
               <h1 className="text-4xl font-bold text-foreground mb-2">{product.name}</h1>
               <p className="text-muted-foreground">{product.shortDescription}</p>
             </div>

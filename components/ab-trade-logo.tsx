@@ -1,5 +1,10 @@
 'use client'
 
+'use client'
+
+import Image from 'next/image'
+import { useSiteSettings } from '@/hooks/use-site-settings'
+
 interface ABTradeLogoProps {
   className?: string
   variant?: 'default' | 'white'
@@ -7,6 +12,10 @@ interface ABTradeLogoProps {
 }
 
 export function ABTradeLogo({ className = 'h-10 w-auto', variant = 'default', showTagline = true }: ABTradeLogoProps) {
+  const { settings } = useSiteSettings()
+  if (settings.logoUrl) {
+    return <Image src={settings.logoUrl} alt={settings.storeName} width={310} height={76} unoptimized className={className} />
+  }
   const textColor    = variant === 'white' ? '#ffffff' : '#3B7BC4'
   const taglineColor = variant === 'white' ? 'rgba(255,255,255,0.80)' : '#5a9fd4'
   const fanColors    = variant === 'white'
@@ -53,7 +62,8 @@ export function ABTradeLogo({ className = 'h-10 w-auto', variant = 'default', sh
       viewBox="0 0 310 76"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="AB TRADE"
+      role="img"
+      aria-label={settings.storeName}
       fill="none"
     >
       {/* Fan rays */}
@@ -88,7 +98,7 @@ export function ABTradeLogo({ className = 'h-10 w-auto', variant = 'default', sh
         fill={textColor}
         letterSpacing="2"
       >
-        AB TRADE
+        {settings.storeName}
       </text>
 
       {/* Tagline */}
@@ -99,7 +109,7 @@ export function ABTradeLogo({ className = 'h-10 w-auto', variant = 'default', sh
           fontFamily="Arial, sans-serif"
           fill={taglineColor}
         >
-          All Kinds of Garments &amp; Washing Accessories Seller &amp; Suppliers
+          {settings.tagline}
         </text>
       )}
     </svg>

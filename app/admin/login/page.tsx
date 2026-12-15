@@ -2,14 +2,12 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth'
+import { signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '@/lib/firebase'
 import { ABTradeLogo } from '@/components/ab-trade-logo'
 import { LoadingSpinner } from '@/components/loading-spinner'
 import toast from 'react-hot-toast'
 import { Lock, Mail } from 'lucide-react'
-
-const ADMIN_EMAIL = 'islamalamin1989@gmail.com'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -19,37 +17,18 @@ export default function AdminLoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
-      toast.error('Access denied. Not an admin account.')
-      return
-    }
     setLoading(true)
     try {
-      // Try to sign in first
       await signInWithEmailAndPassword(auth, email.trim(), password)
-      toast.success('Welcome, Admin!')
+      toast.success('Signed in. Verifying admin access…')
       router.push('/admin')
-      return
     } catch (error: any) {
-      if (
-        error.code === 'auth/user-not-found' ||
-        error.code === 'auth/invalid-credential' ||
-        error.code === 'auth/invalid-email'
-      ) {
-        // Account doesn't exist yet — create it automatically on first login
-        try {
-          await createUserWithEmailAndPassword(auth, email.trim(), password)
-          toast.success('Admin account created. Welcome!')
-          router.push('/admin')
-        } catch (createError: any) {
-          toast.error('Could not create admin account: ' + createError.message)
-        }
-      } else if (error.code === 'auth/wrong-password') {
-        toast.error('Incorrect password.')
+      if (error.code === 'auth/invalid-credential' || error.code === 'auth/invalid-email') {
+        toast.error('Email or password is incorrect.')
       } else if (error.code === 'auth/too-many-requests') {
         toast.error('Too many attempts. Please wait a few minutes and try again.')
       } else {
-        toast.error('Login failed: ' + (error.message || 'Unknown error'))
+        toast.error('Login failed. Please try again.')
       }
       setLoading(false)
     }

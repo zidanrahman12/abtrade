@@ -50,7 +50,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Content */}
       <div className="p-4 flex flex-col h-full">
         <div className="flex-1">
-          <p className="text-xs font-semibold text-primary mb-2">{product.category}</p>
+          <p className="text-xs font-semibold text-primary mb-2">{product.categoryId}</p>
           <h3 className="font-semibold text-foreground mb-2 line-clamp-2 hover:text-primary transition">
             <Link href={`/products/${product.slug}`}>{product.name}</Link>
           </h3>
